@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\title{Big Ramsey degree of the two-atom Boolean algebra}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every positive integer \(k\), we give a \(k\)-coloring of the two-atom subalgebras of the Cantor clopen algebra such that every atomless subalgebra realizes all \(k\) colors. It follows that some coloring by the natural numbers realizes every color on every atomless subalgebra. The color counts sign changes among the signed jumps of a clopen indicator, in a fixed enumeration of the lexicographic cuts of Cantor space.
+\end{abstract}
+
+\section{Introduction}\label{sec:s0}
+
+\leavevmode\phantomsection\label{def:d1}Let \(X=2^{\mathbb N}\), where \(2=\{0,1\}\) is discrete and \(\mathbb N=\{0,1,\ldots\}\). \phantomsection\label{def:d2}Let \(B=\operatorname{Clop}(X)\), with the Boolean operations of union, intersection and complement relative to \(X\). \phantomsection\label{def:d3}If \(U\) is a nonempty proper member of \(B\), write
+\[
+\langle U\rangle=\{\varnothing,U,X\setminus U,X\}.
+\]
+These are the two-atom subalgebras of \(B\). Subalgebras are unital, and a Boolean algebra is atomless if every nonzero element has a strictly smaller nonzero element.
+
+Barto\v{s}ov\'a et al. \cite[Theorem 1.1]{osc} prove that the three-atom algebra has infinite big Ramsey degree. In Problem~1.4 they ask
+\begin{quote}
+\lq\lq Determine the big Ramsey degree of the 2-atom Boolean algebra in the countable atomless Boolean algebra.\rq\rq
+\end{quote}
+ Hubi\v{c}ka and Kone\v{c}n\'y repeat this question in \cite[Problem 8.24]{survey}. The late-piece lemma below is a version of \cite[Lemma 3.2]{osc} in the Cantor cut representation.
+
+A finite bound on the degree would mean that for every finite coloring of these subalgebras there is a copy of $B$ on which at most that many colors occur. The clopen algebra $B$ is countable since every clopen is a finite union of cylinders. To distinguish subalgebras we record the signs of the jumps across the gaps of Cantor space. Complementation reverses all signs. Adding a small piece or removing one lets us prescribe a switch at the junction of two successive groups of jumps.
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{def:d4}For every integer \(k\geq 1\), there is a coloring of the two-atom subalgebras of \(B\) into \(\mathbb Z/k\mathbb Z\) such that for every atomless subalgebra \(C\subseteq B\) each residue occurs on a two-atom subalgebra of \(C\). In particular, no finite big Ramsey degree exists for the two-atom algebra in \(B\).
+\end{theorem}
+
+\section{Signed jumps}\label{sec:s1828}
+
+\leavevmode\phantomsection\label{def:d5}Let \(2^{<\mathbb N}\) be the set of finite binary words. Fix a bijection
+\(e:2^{<\mathbb N}\to\mathbb N\), for example the enumeration by length and then lexicographic order. \phantomsection\label{def:d6}For each finite word \(s\) let
+\[
+  \ell_s=s0\,111\cdots,\qquad r_s=s1\,000\cdots.
+\]
+Juxtaposition denotes concatenation. \phantomsection\label{def:d7}These are adjacent in the lexicographic order on \(X\). For \(U\in B\), let \(\ind_U\) denote its indicator and put
+\[
+ j_U(s)=\ind_U(r_s)-\ind_U(\ell_s),
+ \qquad S(U)=\{s\in 2^{<\mathbb N}:j_U(s)\neq 0\}.
+\]
+\leavevmode\phantomsection\label{def:d8}Each clopen indicator is constant on the cylinders of some length \(N\), where a cylinder consists of all sequences extending its defining word. This follows from compactness and the cylinder basis. If \(|s|\geq N\), the two points have the same first \(N\) bits, so \(j_U(s)=0\). If \(U\) is nonempty and proper, the indicator on the ordered length-\(N\) cylinders is nonconstant. Two consecutive length-\(N\) words then have different values. They are the length-\(N\) prefixes of \(\ell_s,r_s\), with \(s\) their longest common prefix. Thus \(S(U)\) is finite and is nonempty for nonempty proper \(U\).
+
+\leavevmode\phantomsection\label{def:d9}Write \(W(U)\) for the finite word of signs \(j_U(s)\) with \(s\in S(U)\) listed in increasing \(e(s)\). For a finite sign word \(w\), let \(\sigma(w)\) be the number of unequal consecutive pairs of signs, with value zero on a word of length at most one. Negating every sign preserves \(\sigma\). \phantomsection\label{def:d10}Since \(j_{X\setminus U}=-j_U\), the formula
+\[
+  \chi_k(\langle U\rangle)=\sigma(W(U))\bmod k
+\]
+defines a coloring of subalgebras.
+
+\begin{lemma}\label{lem:late}
+Let \(C\subseteq B\) be atomless. \phantomsection\label{def:d11}For every nonempty \(R\in C\) and every \(M\in\mathbb N\), some nonempty proper subset \(D\) of \(R\) in \(C\) satisfies \(e(s)>M\) for all \(s\in S(D)\).
+\end{lemma}
+\begin{proof}
+The points \(\ell_s,r_s\) with \(e(s)\le M\) form a set of cardinality at most \(2(M+1)\). By repeatedly splitting a nonzero member of \(C\), choose \(2(M+1)+1\) pairwise disjoint nonempty elements of \(C\) contained in \(R\). At least one, \(D\), misses all the listed points. Its jumps at the listed cuts vanish. The other pieces ensure that \(D\) is a proper subset of \(R\).
+\end{proof}
+
+\leavevmode\phantomsection\label{def:d12}If \(D\) is disjoint from \(V\), then \(j_{V\cup D}=j_V+j_D\). If \(D\subseteq V\), then \(j_{V\setminus D}=j_V-j_D\). These identities follow by taking indicator differences at the two points of each cut. When all indices of \(S(D)\) exceed those of \(S(V)\), the new sign word is the concatenation of \(W(V)\) and, respectively, \(W(D)\) or its signwise negation \(-W(D)\).
+
+\section{Realizing all residues}\label{sec:s4412}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(k\geq 1\) and an atomless \(C\subseteq B\). \phantomsection\label{def:d13}For nonempty proper \(D\in C\) define its type to be the pair consisting of the first sign of \(W(D)\) and \(\sigma(W(D))\bmod k\). There are at most \(2k\) types.
+
+Choose \(2k(2k-1)+1\) pairwise disjoint nonempty regions in \(C\) by repeated splitting. In each region \(R\), at least one type occurs in nonempty proper subsets \(D\subsetneq R\) whose supports \(S(D)\) can be chosen above any prescribed finite index bound. Indeed, Lemma~\ref{lem:late} provides some type above every bound. If each type has its own bound beyond which it never occurs, the maximum of the finitely many bounds gives a contradiction. \phantomsection\label{def:d14}By the pigeonhole principle, \(2k\) distinct regions admit the same such type, say \((\varepsilon,\rho)\in\{-1,1\}\times\mathbb Z/k\mathbb Z\). \phantomsection\label{def:d15}Denote these regions by
+\[
+ I_1,\ldots,I_k,\qquad O_1,\ldots,O_k,
+ \qquad A=I_1\cup\cdots\cup I_k.
+\]
+
+\leavevmode\phantomsection\label{def:d16}For arbitrary bits \(b_1,\ldots,b_{k-1}\) in \(\{0,1\}\), construct \(V_0,\ldots,V_{k-1}\) in \(C\) starting with \(V_0=A\). At step \(i\in\{1,\ldots,k-1\}\), the region \(I_i\) is wholly in \(V_{i-1}\) and \(O_i\) is disjoint from \(V_{i-1}\), since earlier changes are confined to regions with smaller subscripts. Both \(V_{i-1}\) and the new set contain \(I_k\) and avoid \(O_k\). In particular, \(W(V_{i-1})\) is nonempty.
+
+Removing a sufficiently late piece of type \((\varepsilon,\rho)\) from \(I_i\) appends a word beginning with \(-\varepsilon\). Adding such a piece from \(O_i\) appends a word beginning with \(\varepsilon\). In both cases late means that every index in its support exceeds every index in \(S(V_{i-1})\). Such a piece is available in either region by the choice of type. Choose the operation whose appended first sign agrees with the last sign of \(W(V_{i-1})\) if \(b_i=0\), and disagrees if \(b_i=1\). The internal switch count of the appended word is \(\rho\) modulo \(k\) for either operation. Thus
+\[
+ \sigma(W(V_i))\equiv \sigma(W(V_{i-1}))+\rho+b_i\pmod{k}.
+\]
+The terminal color satisfies
+\[
+ \chi_k(\langle V_{k-1}\rangle)
+   = \sigma(W(A))+(k-1)\rho+\sum_{i=1}^{k-1}b_i\pmod{k}.
+\]
+The bit sum takes every integer from \(0\) to \(k-1\). For \(k=1\) the construction uses \(V_0=A\) and the sum is empty. Consequently every residue occurs in \(C\).
+
+The algebra \(B\) is atomless since every nonempty clopen contains a cylinder, which splits into two nonempty cylinders by extending its defining word by one bit. Every subalgebra isomorphic to \(B\) is therefore atomless. \phantomsection\label{def:d17}If a positive integer \(d\) bounds the big Ramsey degree, taking \(k=d+1\) gives a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:countable}
+There is a coloring of the two-atom subalgebras of \(B\) by \(\mathbb N\) such that every atomless subalgebra of \(B\) realizes every color.
+\end{corollary}
+\begin{proof}
+\leavevmode\phantomsection\label{def:d18}Give \(\langle U\rangle\) the color \(n\) when \(2^n\) is the largest power of two dividing \(\sigma(W(U))\), and the color \(0\) when \(\sigma(W(U))=0\). Since \(\sigma(W(X\setminus U))=\sigma(W(U))\), this depends only on the subalgebra. Let \(C\) be atomless and \(n\in\mathbb N\), and take \(k=2^{n+1}\). By the proof of Theorem~\ref{thm:main}, some two-atom subalgebra \(\langle U\rangle\) of \(C\) has \(\chi_k(\langle U\rangle)\) equal to the residue of \(2^n\). Then \(\sigma(W(U))\equiv 2^n\pmod{2^{n+1}}\), so \(2^n\) is the largest power of two dividing \(\sigma(W(U))\).
+\end{proof}\newpage
+
+\section{Open problems}\label{sec:s7132}
+Theorem~\ref{thm:main} answers Problem~1.4 of \cite{osc}, repeated as Problem~8.24 of \cite{survey}. The survey \cite[Section~8]{survey} collects further open problems on big Ramsey degrees.
+
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check\_lset024.py} are available at \url{https://github.com/yspennstate/two-atom-big-ramsey}. No data set is used. The program checks finite cylinder models and counts boundary changes. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude (Anthropic) contributed Corollary~\ref{cor:countable} and revised the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{osc}
+D. Barto\v{s}ov\'a, D. Chodounsk\'y, B. Csima, J. Hubi\v{c}ka, M. Kone\v{c}n\'y,
+J. Lakerdas-Gayle, S. Todorcevic, S. Unger, and A. Zucker.
+\newblock Oscillating subalgebras of the atomless countable Boolean algebra.
+\newblock arXiv:2505.22603v2, 2026.
+
+
+\bibitem{survey}
+J. Hubi\v{c}ka and M. Kone\v{c}n\'y.
+\newblock Twenty years of Ne\v{s}et\v{r}il's classification programme of Ramsey classes.
+\newblock Computer Science Review 59 (2026), 100814. arXiv:2501.17293v5.
+
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$X,2,\mathbb N$ & Cantor space, binary alphabet and nonnegative integers. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d1]{p.~\pageref*{def:d1}}}\\[4pt]
+$B,\operatorname{Clop}(X)$ & Boolean algebra of clopen sets with complement relative to the whole space. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$U,\langle U\rangle$ & Nontrivial clopen set and the two-atom algebra it generates. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$k,\mathbb Z/k\mathbb Z,C$ & Color count, residue group and atomless unital subalgebra. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d4]{p.~\pageref*{def:d4}}}\\[4pt]
+$2^{<\mathbb N},e$ & Finite binary words and their fixed enumeration. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d5]{p.~\pageref*{def:d5}}}\\[4pt]
+$s,\ell_s,r_s$ & Word and the adjacent sequences at its lexicographic cut. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d6]{p.~\pageref*{def:d6}}}\\[4pt]
+$\ind_U,j_U,S(U)$ & Indicator, signed jump and finite jump support. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d7]{p.~\pageref*{def:d7}}}\\[4pt]
+$N$ & Common cylinder depth for the clopen indicator. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d8]{p.~\pageref*{def:d8}}}\\[4pt]
+$W(U),w,\sigma(w)$ & Ordered jump signs, a sign word and its number of switches. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d9]{p.~\pageref*{def:d9}}}\\[4pt]
+$\chi_k$ & Color of the generated algebra modulo the color count. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d10]{p.~\pageref*{def:d10}}}\\[4pt]
+$R,M,D$ & Region, index bound and nonempty proper piece with later jumps. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d11]{p.~\pageref*{def:d11}}}\\[4pt]
+$V,-W(D)$ & Set being changed and sign word appended on removal. & \hyperref[sec:s1828]{\S\ref*{sec:s1828}} & \mbox{\hyperref[def:d12]{p.~\pageref*{def:d12}}}\\[4pt]
+$D$ & Type of a piece records first sign and switch residue. & \hyperref[sec:s4412]{\S\ref*{sec:s4412}} & \mbox{\hyperref[def:d13]{p.~\pageref*{def:d13}}}\\[4pt]
+$\varepsilon,\rho$ & Shared initial sign and switch residue. & \hyperref[sec:s4412]{\S\ref*{sec:s4412}} & \mbox{\hyperref[def:d14]{p.~\pageref*{def:d14}}}\\[4pt]
+$I_i,O_i,A$ & Inside and outside regions and the initial union. & \hyperref[sec:s4412]{\S\ref*{sec:s4412}} & \mbox{\hyperref[def:d15]{p.~\pageref*{def:d15}}}\\[4pt]
+$b_i,V_i,i$ & Desired switch, updated set and step index. & \hyperref[sec:s4412]{\S\ref*{sec:s4412}} & \mbox{\hyperref[def:d16]{p.~\pageref*{def:d16}}}\\[4pt]
+$d$ & Hypothetical finite bound on the big Ramsey degree. & \hyperref[sec:s4412]{\S\ref*{sec:s4412}} & \mbox{\hyperref[def:d17]{p.~\pageref*{def:d17}}}\\[4pt]
+$n$ & Color in the coloring by the natural numbers, the exponent of a power of two. & \hyperref[sec:s4412]{\S\ref*{sec:s4412}} & \mbox{\hyperref[def:d18]{p.~\pageref*{def:d18}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
